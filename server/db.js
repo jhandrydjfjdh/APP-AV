@@ -656,7 +656,7 @@ export async function ensureDb() {
         await createSchemaSqlite();
       }
       await seedDefaults();
-      await ensureTeamUsers();
+      try { await ensureTeamUsers(); console.log('ensureTeamUsers OK'); } catch (e) { console.error('ensureTeamUsers FALLO:', e); }
     })().catch((err) => {
       initPromise = null;
       throw err;
