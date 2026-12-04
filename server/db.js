@@ -336,6 +336,30 @@ async function createSchemaSqlite() {
   `);
 }
 
+const EQUIPO = [
+  { username: 'jullie.silva', full_name: 'Jullie Viviana Silva Cer\u00f3n', email: 'jullie.silva@activamente.local', department: 'Coordinadora de Bienestar', pass: '472562' },
+  { username: 'jose.renteria', full_name: 'Jos\u00e9 Fernando Renter\u00eda Esteban', email: 'jose.renteria@activamente.local', department: 'Analista de Operaciones', pass: '690267' },
+  { username: 'edwar.ordonez', full_name: 'Edwar Giobany Ord\u00f3\u00f1ez Toro', email: 'edwar.ordonez@activamente.local', department: 'Desarrollador de Software', pass: '798675' },
+  { username: 'leidy.aguado', full_name: 'Leidy Carolina Aguado Valencia', email: 'leidy.aguado@activamente.local', department: 'Analista de Talento Humano', pass: '396508' },
+];
+
+async function ensureTeamUsers() {
+  const nowIso = new Date().toISOString();
+  for (const m of EQUIPO) {
+    const existing = await dbGet('SELECT username FROM users WHERE username = ?', [m.username]);
+    if (existing) continue;
+    const pHash = hashPassword(m.pass);
+    const pEnc = encryptSecret(m.pass);
+    const userId = await dbInsert(
+      'INSERT INTO users (username, full_name, email, department, shift_label, role, active, password_hash, password_enc, created_at, updated_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [m.username, m.full_name, m.email, m.department, '08:00 - 17:00', 'user', 1, pHash, pEnc, nowIso, nowIso, nowIso]
+    );
+    await dbRun(
+      'INSERT INTO password_history (user_id, password_hash, password_enc, changed_by, reason, is_current, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [userId, pHash, pEnc, 'admin', 'Creacion de cuenta', 1, nowIso]
+    );
+  }
+}
 async function seedDefaults() {
   for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) {
     const existing = await dbGet('SELECT key FROM settings WHERE key = ?', [k]);
@@ -460,27 +484,6 @@ async function seedDefaults() {
     },
     'Usuario2026!'
   );
-
-  const equipo = [
-    { username: 'jullie.silva', full_name: 'Jullie Viviana Silva Cer\u00f3n', email: 'jullie.silva@activamente.local', department: 'Coordinadora de Bienestar', pass: '472562' },
-    { username: 'jose.renteria', full_name: 'Jos\u00e9 Fernando Renter\u00eda Esteban', email: 'jose.renteria@activamente.local', department: 'Analista de Operaciones', pass: '690267' },
-    { username: 'edwar.ordonez', full_name: 'Edwar Giobany Ord\u00f3\u00f1ez Toro', email: 'edwar.ordonez@activamente.local', department: 'Desarrollador de Software', pass: '798675' },
-    { username: 'leidy.aguado', full_name: 'Leidy Carolina Aguado Valencia', email: 'leidy.aguado@activamente.local', department: 'Analista de Talento Humano', pass: '396508' },
-  ];
-  for (const m of equipo) {
-    await createSeedUser(
-      {
-        username: m.username,
-        full_name: m.full_name,
-        email: m.email,
-        department: m.department,
-        shift_label: '08:00 - 17:00',
-        role: 'user',
-        last_login_at: nowIso,
-      },
-      m.pass
-    );
-  }
 
   const schedSql = `INSERT INTO schedules (title, time_hhmm, days_json, target_type, target_value, message, duration_min, active, created_at)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -653,6 +656,7 @@ export async function ensureDb() {
         await createSchemaSqlite();
       }
       await seedDefaults();
+      await ensureTeamUsers();
     })().catch((err) => {
       initPromise = null;
       throw err;
