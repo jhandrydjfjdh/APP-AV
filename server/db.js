@@ -461,6 +461,27 @@ async function seedDefaults() {
     'Usuario2026!'
   );
 
+  const equipo = [
+    { username: 'jullie.silva', full_name: 'Jullie Viviana Silva Cer\u00f3n', email: 'jullie.silva@activamente.local', department: 'Coordinadora de Bienestar', pass: '472562' },
+    { username: 'jose.renteria', full_name: 'Jos\u00e9 Fernando Renter\u00eda Esteban', email: 'jose.renteria@activamente.local', department: 'Analista de Operaciones', pass: '690267' },
+    { username: 'edwar.ordonez', full_name: 'Edwar Giobany Ord\u00f3\u00f1ez Toro', email: 'edwar.ordonez@activamente.local', department: 'Desarrollador de Software', pass: '798675' },
+    { username: 'leidy.aguado', full_name: 'Leidy Carolina Aguado Valencia', email: 'leidy.aguado@activamente.local', department: 'Analista de Talento Humano', pass: '396508' },
+  ];
+  for (const m of equipo) {
+    await createSeedUser(
+      {
+        username: m.username,
+        full_name: m.full_name,
+        email: m.email,
+        department: m.department,
+        shift_label: '08:00 - 17:00',
+        role: 'user',
+        last_login_at: nowIso,
+      },
+      m.pass
+    );
+  }
+
   const schedSql = `INSERT INTO schedules (title, time_hhmm, days_json, target_type, target_value, message, duration_min, active, created_at)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
   await dbRun(schedSql, [
