@@ -66,7 +66,7 @@ export const LoginView: React.FC<Props> = ({ onLogin }) => {
                 <Activity className="w-7 h-7 text-emerald-300" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">PausaActiva</h1>
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">ActiVamente</h1>
                 <p className="text-teal-200 text-sm">Desconexión saludable y control de jornada</p>
               </div>
             </div>

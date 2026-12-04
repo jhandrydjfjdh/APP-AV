@@ -1424,7 +1424,7 @@ app.use((err, _req, res, _next) => {
 
 if (!IS_VERCEL) {
   app.listen(PORT, () => {
-    console.log(`PausaActiva API escuchando en http://localhost:${PORT}`);
+    console.log(`ActiVamente API escuchando en http://localhost:${PORT}`);
   });
 }
 

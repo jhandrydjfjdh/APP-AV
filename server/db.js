@@ -81,7 +81,7 @@ export function getLocalDateStr(date = new Date()) {
 }
 
 export const DEFAULT_SETTINGS = {
-  company_name: 'PausaActiva · Equipo Remoto',
+  company_name: 'ActiVamente · Equipo Remoto',
   pausa_activa_min: 10,
   almuerzo_min: 60,
   bano_min: 10,

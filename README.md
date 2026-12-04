@@ -1,4 +1,4 @@
-# PausaActiva · Plataforma Web de Bienestar y Control de Jornada Remota
+# ActiVamente · Plataforma Web de Bienestar y Control de Jornada Remota
 
 Aplicación web full-stack diseñada para gestionar **pausas activas, tiempos de jornada y salud ocupacional** en equipos de trabajo remoto, fundamentada en las recomendaciones ergonómicas de la OMS y la OIT.
 

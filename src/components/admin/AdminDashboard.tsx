@@ -94,7 +94,7 @@ export const AdminDashboard: React.FC<Props> = ({ user, onLogout }) => {
             </div>
             <div>
               <div className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">
-                {overview?.settings?.company_name || 'PausaActiva'} · Panel Administrador
+                {overview?.settings?.company_name || 'ActiVamente'} · Panel Administrador
               </div>
               <div className="text-xs text-slate-500 flex items-center gap-2">
                 <span>{user.full_name}</span>

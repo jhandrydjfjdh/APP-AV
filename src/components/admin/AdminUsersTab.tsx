@@ -245,7 +245,7 @@ export const AdminUsersTab: React.FC = () => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2500);
       } else if (channel === 'correo') {
-        const subj = encodeURIComponent('Tus credenciales de acceso · PausaActiva');
+        const subj = encodeURIComponent('Tus credenciales de acceso · ActiVamente');
         const body = encodeURIComponent(res.messageText);
         window.open(`mailto:${res.email || ''}?subject=${subj}&body=${body}`, '_blank');
       } else if (channel === 'whatsapp') {
